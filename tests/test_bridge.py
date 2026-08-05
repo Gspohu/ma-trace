@@ -22,12 +22,11 @@ def answered(monkeypatch):
         log("Zone : une trace bidon pour %d points" % len(request["waypoints"]))
         return dict(TRACK)
 
-    monkeypatch.setattr(bridge, "plan_from_request", fake)
+    monkeypatch.setattr(bridge, "handle_request", fake)
     return fake
 
 
 def run(monkeypatch, payload):
-    """Feeds the bridge a request and hands back whatever landed on stdout"""
     monkeypatch.setattr("sys.stdin", io.StringIO(json.dumps(payload)))
     out = io.StringIO()
     monkeypatch.setattr("sys.stdout", out)
@@ -74,7 +73,7 @@ def test_expected_failure(monkeypatch):
     def boom(request, log=print):
         raise ValueError("aucun chemin praticable dans cette zone")
 
-    monkeypatch.setattr(bridge, "plan_from_request", boom)
+    monkeypatch.setattr(bridge, "handle_request", boom)
     code, written = run(monkeypatch, {"waypoints": [1, 2]})
 
     assert code == 1
@@ -85,7 +84,7 @@ def test_unexpected_failure(monkeypatch):
     def boom(request, log=print):
         raise KeyError("un vrai bug")
 
-    monkeypatch.setattr(bridge, "plan_from_request", boom)
+    monkeypatch.setattr(bridge, "handle_request", boom)
 
     with pytest.raises(KeyError):
         run(monkeypatch, {"waypoints": [1, 2]})
@@ -94,5 +93,47 @@ def test_unexpected_failure(monkeypatch):
 def test_the_two_adapters_share_one_marshaller():
     # serve.py and bridge.py both go through it, a default can't drift between them
     from cli import serve
-    assert serve.plan_from_request is engine.plan_from_request
-    assert bridge.plan_from_request is engine.plan_from_request
+    assert serve.handle_request is engine.handle_request
+    assert bridge.handle_request is engine.handle_request
+
+
+def test_handle_request(monkeypatch):
+    seen = {}
+
+    def fake_analyse(request, log=print):
+        seen["analysed"] = True
+        return dict(TRACK)
+
+    def fake_plan(request, log=print):
+        seen["planned"] = True
+        return dict(TRACK)
+
+    monkeypatch.setattr(engine, "analyse_from_request", fake_analyse)
+    monkeypatch.setattr(engine, "plan_from_request", fake_plan)
+
+    engine.handle_request({"gpx": "<gpx/>"}, log=lambda _: None)
+    assert seen == {"analysed": True}
+
+    engine.handle_request({"waypoints": [1, 2]}, log=lambda _: None)
+    assert seen == {"analysed": True, "planned": True}
+
+
+def test_gpx_too_big():
+    with pytest.raises(ValueError):
+        engine.analyse_from_request({"gpx": "x" * (engine.MAX_GPX_BYTES + 1)},
+                                    log=lambda _: None)
+
+
+TWO_POINTS = [{"lat": 49.0, "lon": 7.5}, {"lat": 49.0, "lon": 7.51}]
+
+
+def test_nan_penalty():
+    with pytest.raises(ValueError):
+        engine.plan_from_request({"waypoints": TWO_POINTS, "sunPenalty": float("nan")},
+                                 log=lambda _: None)
+
+
+def test_bad_sac_grade():
+    with pytest.raises(ValueError):
+        engine.plan_from_request({"waypoints": TWO_POINTS, "maxSac": 9},
+                                 log=lambda _: None)
