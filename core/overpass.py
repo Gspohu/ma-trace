@@ -98,14 +98,14 @@ def fetch_canopy(bbox, log=print):
     """Forest and wood polygons, relations included, they carry the clairieres as inner rings"""
     log("   couvert forestier...")
     box = _bbox(bbox)
-    # Tags are asked for, not only the geometry : leaf_type is what separates a spruce
-    # plantation from a chenaie claire, and the 2 don't shelter a walker the same
+    # out tags prints no members, a massif drawn as a multipolygone comes back empty
+    # leaf_type still needed, body carries the tags
     body = ("[out:json][timeout:240];("
             'way(%s)["landuse"="forest"];'
             'way(%s)["natural"="wood"];'
             'rel(%s)["landuse"="forest"];'
             'rel(%s)["natural"="wood"];'
-            ");out geom tags;" % (box, box, box, box))
+            ");out body geom;" % (box, box, box, box))
     data = query(body, log=log)
     log("   %d polygones" % len(data["elements"]))
     return data
