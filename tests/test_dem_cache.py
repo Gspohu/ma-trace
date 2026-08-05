@@ -113,6 +113,16 @@ def test_repeated_point(cache, monkeypatch):
     assert heights[0] == pytest.approx(heights[2])
 
 
+def test_closed_cache(cache, monkeypatch):
+    # Sqlite raises, the heights come off the network
+    counter = Counter()
+    monkeypatch.setattr(elevation, "fetch", counter)
+    cache.close()
+
+    heights = elevation.sample([(49.0, 7.5)], log=lambda m: None, cache=cache)
+    assert heights == pytest.approx([200.0])
+
+
 def test_sample_order(cache, monkeypatch):
     monkeypatch.setattr(elevation, "fetch",
                         lambda points, log=print: [p[0] * 100.0 for p in points])

@@ -28,6 +28,29 @@ def way(identifier, points, **tags):
     }
 
 
+class Shelf:
+    """Stands in for the local index and for overpass, all 3 calls or none"""
+
+    def __init__(self, network, canopy, landmarks=()):
+        self._network = network
+        self._canopy = canopy
+        self._landmarks = list(landmarks)
+
+    def fetch_network(self, bbox, log=print):
+        return {"elements": self._network}
+
+    def fetch_canopy(self, bbox, log=print):
+        return {"elements": self._canopy}
+
+    def fetch_landmarks(self, bbox, log=print):
+        return self._landmarks
+
+
+@pytest.fixture
+def shelf(two_ways, northern_wood):
+    return Shelf(two_ways, northern_wood)
+
+
 @pytest.fixture
 def two_ways():
     """2 routes from the same A to the same B.

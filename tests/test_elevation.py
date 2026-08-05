@@ -131,5 +131,33 @@ def test_ascent_minus_descent_is_the_net_change():
     up, down = climb(walk)
     net = walk[-1] - walk[0]
 
-    # Only the wobble left hangng under the floor may go missing, nevr a whole leg
-    assert up - down == pytest.approx(net, abs=2 * CLIMB_THRESHOLD)
+    # Exact since both ends of the last leg are flushed, the old tolerence of 2
+    # thresholds was wide enough to hide the drift
+    assert up - down == pytest.approx(net, abs=0.01)
+
+
+def test_a_loop_that_is_not_a_palindrome_still_balances():
+    up, down = climb([10.0, 8.0, 11.0, 10.0])
+
+    assert up == pytest.approx(3.0, abs=0.01)
+    assert down == pytest.approx(3.0, abs=0.01)
+
+
+def test_the_tail_under_the_floor_is_not_lost_at_either_end():
+    up, down = climb([10.0, 12.0, 9.0, 10.0])
+    assert up - down == pytest.approx(0.0, abs=0.01)
+
+
+def test_no_closed_loop_drifts_whatever_its_shape():
+    noise = random.Random(12)
+
+    for _ in range(200):
+        walk = [300.0]
+        for _ in range(noise.randint(40, 300)):
+            walk.append(walk[-1] + noise.gauss(0, 1.2))
+
+        drift = walk[-1] - walk[0]
+        closed = [h - drift * i / (len(walk) - 1) for i, h in enumerate(walk)]
+
+        up, down = climb(closed)
+        assert up == pytest.approx(down, abs=0.01)

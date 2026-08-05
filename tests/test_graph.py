@@ -34,13 +34,15 @@ class TestAccess:
     def test_motorway(self):
         assert is_walkable({"highway": "motorway"}) is False
 
+    def test_use_sidepath(self):
+        # The compulsory parallel chemin is mapped as its own way
+        assert is_walkable({"highway": "secondary", "foot": "use_sidepath"}) is False
+
     def test_building(self):
         assert is_walkable({"building": "yes"}) is False
 
 
 class TestPricing:
-    # Metres in, metres inflated by exposure out
-
     def test_sun_costs_more_than_shade(self, two_ways, northern_wood):
         graph = Graph(two_ways, Canopy(northern_wood), sun_penalty=4.0, road_penalty=1.0)
 
