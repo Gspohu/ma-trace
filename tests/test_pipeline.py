@@ -74,3 +74,34 @@ def test_every_figure_the_interface_reads_is_present(shelf):
                 "up", "down", "hours", "pace_factor", "min_ele", "max_ele", "nodes",
                 "edges", "clearings"}
     assert expected <= set(planned["stats"])
+
+
+def test_payload_keys(shelf):
+    drawn = plan([WEST, EAST], source=shelf, with_elevation=False, log=quiet)
+
+    for key in ("bbox", "canopy", "highways", "landmarks", "seg_surface", "shade",
+                "points", "waypoints", "surfaces", "covers", "gpx", "name"):
+        assert key in drawn, key
+
+    assert set(drawn["bbox"]) == {"minlat", "minlon", "maxlat", "maxlon"}
+    assert len(drawn["shade"]) == len(drawn["seg_surface"])
+    assert len(drawn["shade"]) == len(drawn["points"]) - 1
+
+    read = analyse([(p["lat"], p["lon"]) for p in drawn["points"]],
+                   source=shelf, with_elevation=False, log=quiet)
+    assert set(read) == set(drawn)
+
+
+def test_has_elevation(shelf, monkeypatch):
+    from core import elevation
+
+    # Mock donnees altimetrie hors reseau
+    monkeypatch.setenv("ELEVATION_CACHE", "off")
+    monkeypatch.setattr(elevation, "fetch",
+                        lambda points, log=print, source=None: [250.0] * len(points))
+
+    flat = plan([WEST, EAST], source=shelf, with_elevation=False, log=quiet)
+    assert flat["stats"]["has_elevation"] is False
+
+    measured = plan([WEST, EAST], source=shelf, with_elevation=True, log=quiet)
+    assert measured["stats"]["has_elevation"] is True
