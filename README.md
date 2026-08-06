@@ -63,23 +63,6 @@ L'interface web, où les points de passage se posent au clic sur la carte :
 cd web && npm run dev
 ```
 
-Facultatif mais recommandé, dans un autre terminal, le moteur résident :
-
-```bash
-python3 -m cli.serve
-```
-
-Sans lui, chaque tracé relance un interpréteur Python et recharge les 20 Mo d'index :
-2,4 s perdus à chaque clic. Le front le détecte tout seul et retombe sur l'ancien mode s'il n'est pas lancé, donc rien ne casse si vous l'oubliez.
-
-| | tracé de 13 km avec altimétrie |
-|---|---|
-| process jetable, altimétrie froide | 15,1 s |
-| process jetable, altimétrie en cache | 5,5 s |
-| moteur résident, altimétrie en cache | **1,3 s** |
-
-Les altitudes déjà interrogées sont mémorisées dans `data/cache/`, donc déplacer un seul point de passage ne rachète pas le relief de la partie inchangée.
-
 Ou en ligne de commande :
 
 ```bash
@@ -87,6 +70,8 @@ python3 -m cli.generate --preset hanau-courte -o boucle
 python3 -m cli.generate -w 49.008,7.535,Depart -w 49.005,7.565,Falkenstein -o perso
 python3 -m cli.generate --list-presets
 ```
+
+Les altitudes déjà interrogées sont mémorisées dans `data/cache/`, donc déplacer un seul point de passage ne rachète pas le relief de la partie inchangée.
 
 Le réglage qui compte est `--sun-penalty`. À 1 l'ombre est ignorée et on obtient le plus court chemin. À 4, la valeur par défaut, le routeur détourne volontiers de 200 m pour rester couvert.
 
