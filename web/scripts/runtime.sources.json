@@ -1,0 +1,40 @@
+{
+  "version": "0.28.1",
+  "distribution": "https://cdn.jsdelivr.net/pyodide/v0.28.1/full/",
+  "runtime": [
+    "pyodide.mjs",
+    "pyodide.asm.js",
+    "pyodide.asm.wasm",
+    "pyodide-lock.json",
+    "python_stdlib.zip",
+    "shapely-2.0.7-cp313-cp313-pyodide_2025_0_wasm32.whl",
+    "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl",
+    "requests-2.32.4-py3-none-any.whl",
+    "urllib3-2.5.0-py3-none-any.whl",
+    "certifi-2025.7.14-py3-none-any.whl",
+    "idna-3.10-py3-none-any.whl",
+    "charset_normalizer-3.4.2-py3-none-any.whl",
+    "micropip-0.10.1-py3-none-any.whl",
+    "packaging-24.2-py3-none-any.whl"
+  ],
+  "elsewhere": {
+    "defusedxml-0.7.1-py2.py3-none-any.whl": "https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl"
+  },
+  "sha256": {
+    "pyodide.mjs": "41722b530f25f12fd70ed3e32ce92e3da7dcce4cc1a9e5186a7027a1b159bc99",
+    "pyodide.asm.js": "1e93abd15303db5a04500cdaf6d8321c0739b40f4284c1f0ed27c77fd2b0ddba",
+    "pyodide.asm.wasm": "086600fc5d4f40a693f8096a00c2b2aeeafed5ec733b965e1dac3a98ab1fc64c",
+    "pyodide-lock.json": "f6e6f42f451f42affbbcddb00e8c9a3278dcbf399f57aab9f3f568839a7ff4a6",
+    "python_stdlib.zip": "da83b536518492627805307c7d39af0564c6685920d88fd2199f8d8fccfd1a18",
+    "shapely-2.0.7-cp313-cp313-pyodide_2025_0_wasm32.whl": "aad97628f25075275538eb04c98dfd4bf539b5e499b8b73b31238ed4dd7b8904",
+    "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl": "3db3c4f3e0448f4d62a85c262692f1260ccd8a91335442bd2442f21ffeddb558",
+    "requests-2.32.4-py3-none-any.whl": "2a5c13c71315e4f4453723cbef19e6a11017519b57f381f6888636fc1f7bef1e",
+    "urllib3-2.5.0-py3-none-any.whl": "6b830b2ec3add37f3922547568ec78aab8a9665a1a652f1dcf667020f8a1d6e3",
+    "certifi-2025.7.14-py3-none-any.whl": "50bf375b50d4673993570099f044348ee5a0ff66ed9e9489f4bdf5182f2f0b7f",
+    "idna-3.10-py3-none-any.whl": "03afc91d39e676e8684c421beb900c09269148d67b137c3fb45b7f319e8cd8b4",
+    "charset_normalizer-3.4.2-py3-none-any.whl": "747b3fcff9eefacc2d19c75e7b8926ccebdcb78271a7b821af87eb367c43ccfe",
+    "micropip-0.10.1-py3-none-any.whl": "b9a92334c27943f9180f9e2b32f26df2ba03920ac9c19eb5e8eb9b821e3ec8eb",
+    "packaging-24.2-py3-none-any.whl": "fdbc12e70e25c89b3e95a853f09065c629ebd6add9bf7a788ce6cfdb35b5c7b0",
+    "defusedxml-0.7.1-py2.py3-none-any.whl": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61"
+  }
+}

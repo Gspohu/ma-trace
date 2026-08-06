@@ -45,6 +45,16 @@ Plusieurs index cohabitent dans `data/index/`, un par massif. Chacun porte un `.
 python3 -m cli.build_index --list
 ```
 
+## Le même moteur dans un navigateur
+
+Le site publié fait tourner `core/` tel quel, compilé en WebAssembly, sans rien à installer et sans serveur derrière. Le réseau et le couvert viennent d'Overpass, le Dijkstra tourne dans un worker, et le GPX se télécharge à la fin. C'est le même code qu'en ligne de commande, monté dans un système de fichiers virtuel.
+
+Il manque le dénivelé et la durée. Il faut un modèle de terrain, et ceux qu'un navigateur peut interroger donnent l'altitude de la cime des arbres. Sur une boucle des Vosges du Nord, le D+ passait de 293 à 480 m. L'interface renvoie donc à la ligne de commande pour ces 2 chiffres.
+
+```bash
+cd web && npm run build    # recupere le runtime, recopie core/ et cli/, construit
+```
+
 ## Tracer une boucle
 
 L'interface web, où les points de passage se posent au clic sur la carte : 
