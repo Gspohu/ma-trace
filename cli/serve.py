@@ -117,7 +117,7 @@ def warm(log=print):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        prog="cli.serve", description="Moteur resident pour l'interface web")
+        prog="cli.serve", description="Moteur resident, json en POST sur /route")
     parser.add_argument("-p", "--port", type=int, default=8765)
     # The loopback, tihs only ever speaks to a front running on the same machine
     parser.add_argument("--host", default="127.0.0.1")

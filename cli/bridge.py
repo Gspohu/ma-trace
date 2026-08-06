@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""JSON bridge for the web front. Reads a request on stdin, writes the plan on stdout"""
+"""JSON bridge. Reads a request on stdin, writes the plan on stdout"""
 
 import contextlib
 import io
