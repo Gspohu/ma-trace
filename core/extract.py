@@ -241,3 +241,9 @@ class LocalSource:
                 for repere in self._landmarks if landmarks.within(repere, bbox)]
         log("   %d reperes locaux" % len(kept))
         return kept
+
+    def fetch_everything(self, bbox, with_landmarks=True, log=print):
+        # Read straight from memoire, same signature as overpass
+        return (self.fetch_network(bbox, log=log),
+                self.fetch_canopy(bbox, log=log),
+                self.fetch_landmarks(bbox, log=log) if with_landmarks else [])

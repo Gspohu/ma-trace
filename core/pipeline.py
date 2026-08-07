@@ -62,12 +62,14 @@ def _pick_source(bbox, source, log):
 
 def _gather(source, bbox, with_landmarks, log):
     """The network, the assembled canopy and the reperes, for the zone"""
-    network = source.fetch_network(bbox, log=log)
-    woods = source.fetch_canopy(bbox, log=log)
-
-    # Free out of a local index, one more round trip through overpass. Whoever is in
-    # a hurry on the wire can turn it off
-    reperes = source.fetch_landmarks(bbox, log=log) if with_landmarks else []
+    # Use the 3 separate calls on an older source
+    if (hasattr(source, "fetch_everything")):
+        network, woods, reperes = source.fetch_everything(
+            bbox, with_landmarks=with_landmarks, log=log)
+    else:
+        network = source.fetch_network(bbox, log=log)
+        woods = source.fetch_canopy(bbox, log=log)
+        reperes = source.fetch_landmarks(bbox, log=log) if with_landmarks else []
 
     canopy = Canopy(woods["elements"])
     kinds = ", ".join("%s %d" % (kind, count)
