@@ -99,3 +99,12 @@ def wood_with_clearing():
         "tags": {"landuse": "forest"},
         "members": [members(outer, "outer"), members(inner, "inner")],
     }]
+
+
+@pytest.fixture(autouse=True)
+def _empty_memo():
+    # Clear the overpass memo, module level and shared between tests
+    from core import overpass
+    overpass.forget()
+    yield
+    overpass.forget()

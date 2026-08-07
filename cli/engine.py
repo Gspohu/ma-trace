@@ -20,6 +20,8 @@ from core.router import NoRouteError
 EXPECTED = (ElevationError, OverpassError, NoRouteError, GpxError, ValueError, OSError)
 
 MIN_WAYPOINTS = 2
+MAX_WAYPOINTS = 32
+MAX_NAME_LEN = 80
 
 # A gpx bigger than this isn't a walk, it's someone probing the moteur. Two hundred
 # thousand points of trace fit well inside it
@@ -83,11 +85,27 @@ def analyse_from_request(request, log=print):
     )
 
 
+def _waypoints(raw):
+    if (not isinstance(raw, list) or len(raw) < MIN_WAYPOINTS):
+        raise ValueError("il faut au moins deux points de passage")
+    elif (len(raw) > MAX_WAYPOINTS):
+        raise ValueError("pas plus de %d points de passage" % MAX_WAYPOINTS)
+
+    clean = []
+    for entry in raw:
+        if (not isinstance(entry, dict)):
+            raise ValueError("point de passage illisible")
+        lat = _bounded(entry.get("lat"), -90.0, 90.0, "latitude")
+        lon = _bounded(entry.get("lon"), -180.0, 180.0, "longitude")
+        name = entry.get("name")
+        label = name.strip()[:MAX_NAME_LEN] if isinstance(name, str) else "Point"
+        clean.append({"name": label or "Point", "lat": lat, "lon": lon})
+    return clean
+
+
 def plan_from_request(request, log=print):
     """Turns the json a front sends into a call on core, and nothing more"""
-    waypoints = request.get("waypoints") or []
-    if (len(waypoints) < MIN_WAYPOINTS):
-        raise ValueError("il faut au moins deux points de passage")
+    waypoints = _waypoints(request.get("waypoints"))
 
     return plan(
         waypoints,

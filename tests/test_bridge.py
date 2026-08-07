@@ -137,3 +137,14 @@ def test_bad_sac_grade():
     with pytest.raises(ValueError):
         engine.plan_from_request({"waypoints": TWO_POINTS, "maxSac": 9},
                                  log=lambda _: None)
+
+
+@pytest.mark.parametrize("bad", [
+    ["x", "y"],
+    [{"lon": 7.5}, {"lat": 49.0, "lon": 7.51}],
+    [{"lat": float("nan"), "lon": 7.5}, {"lat": 49.0, "lon": 7.51}],
+    [{"lat": 999.0, "lon": 7.5}, {"lat": 49.0, "lon": 7.51}],
+])
+def test_bad_waypoints(bad):
+    with pytest.raises(ValueError):
+        engine.plan_from_request({"waypoints": bad}, log=lambda _: None)
